@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: cv_equipo
+      DB_USERNAME: cv_equipo
+      DB_PASSWORD: cv_equipo_local
+      DEMO_SEBASTIAN_PASSWORD: "${DEMO_SEBASTIAN_PASSWORD:?Define DEMO_SEBASTIAN_PASSWORD in .env}"
+      DEMO_DIEGO_PASSWORD: "${DEMO_DIEGO_PASSWORD:?Define DEMO_DIEGO_PASSWORD in .env}"
+    volumes:
+      - .:/var/www/html
+      - composer_vendor:/var/www/html/vendor
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: cv_equipo
+      MARIADB_USER: cv_equipo
+      MARIADB_PASSWORD: cv_equipo_local
+      MARIADB_ROOT_PASSWORD: root_local_only
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mariadb_data:
+  composer_vendor:
