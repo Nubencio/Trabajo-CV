@@ -10,8 +10,34 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $members = [
-            ['key' => 'sebastian', 'name' => 'Sebastian Adriazola', 'email' => 'sebastian@example.test'],
-            ['key' => 'diego', 'name' => 'Diego Garcia', 'email' => 'diego@example.test'],
+            [
+                'key' => 'sebastian',
+                'name' => 'Sebastian Israel Adriazola Libano',
+                'email' => 'sebastian@example.test',
+                'profile' => [
+                    'full_name' => 'Sebastian Israel Adriazola Libano',
+                    'headline' => 'Estudiante de Ingeniería Civil Informática',
+                    'photo_url' => null,
+                    'bio' => 'Programador con ambiciones.',
+                    'education' => 'Ingeniería Civil Informática — Universidad de Playa Ancha. En curso; ingreso 2024.',
+                ],
+                'courses' => [
+                    ['title' => 'Ecuaciones Diferenciales', 'institution' => 'Universidad de Playa Ancha', 'completed_at' => null],
+                    ['title' => 'Modelo y Sistemas de Datos', 'institution' => 'Universidad de Playa Ancha', 'completed_at' => null],
+                    ['title' => 'Programación Avanzada y Estructura de Datos', 'institution' => 'Universidad de Playa Ancha', 'completed_at' => null],
+                ],
+                'skills' => [
+                    ['name' => 'Inglés', 'level' => 'Comprende textos y puede mantener una conversación; ampliando vocabulario.'],
+                ],
+            ],
+            [
+                'key' => 'diego',
+                'name' => 'Diego Garcia',
+                'email' => 'diego@example.test',
+                'profile' => null,
+                'courses' => [],
+                'skills' => [],
+            ],
         ];
 
         foreach ($members as $member) {
@@ -25,13 +51,29 @@ class DatabaseSeeder extends Seeder
                 ['name' => $member['name'], 'password' => $password],
             );
 
-            $user->profile()->firstOrCreate([], [
+            $profile = $user->profile()->firstOrCreate([], [
                 'full_name' => $member['name'],
                 'headline' => null,
                 'photo_url' => null,
                 'bio' => null,
                 'education' => null,
             ]);
+
+            if ($member['profile'] !== null && $profile->headline === null && $profile->bio === null && $profile->education === null) {
+                $profile->update($member['profile']);
+            }
+
+            if ($member['courses'] !== [] && ! $profile->courses()->exists()) {
+                foreach ($member['courses'] as $course) {
+                    $profile->courses()->create($course);
+                }
+            }
+
+            if ($member['skills'] !== [] && ! $profile->skills()->exists()) {
+                foreach ($member['skills'] as $skill) {
+                    $profile->skills()->create($skill);
+                }
+            }
         }
     }
 }
