@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Currículums digitales del equipo">
-  <title>CV Equipo | Portafolio profesional</title>
+  <title>cv.gg | Portafolio profesional</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">CV</span><span>Equipo<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="#inicio" aria-label="Ir al inicio"><span>cv<span class="brand-dot">.gg</span></span></a>
     <nav><a href="#integrantes">Integrantes</a><button id="login-open" class="button button-quiet">Iniciar sesión</button><button id="logout" class="button button-quiet hidden">Cerrar sesión</button></nav>
   </header>
   <main>
@@ -25,7 +25,7 @@
       <div class="form-card resource-card"><div class="resource-heading"><div><span class="eyebrow">CONTENIDO DEL CV</span><h3>Secciones administrables</h3></div><label>Sección<select id="resource-type"><option value="cursos">Cursos</option><option value="habilidades">Habilidades</option><option value="experiencias">Experiencias</option><option value="proyectos">Proyectos</option></select></label></div><div id="item-list" class="item-list"></div><form id="item-form"><h4 id="item-form-title">Agregar registro</h4><div id="item-fields" class="form-grid"></div><div class="form-actions"><button class="button button-primary">Guardar registro</button><button type="button" id="cancel-edit" class="button button-quiet hidden">Cancelar edición</button></div></form></div>
     </section>
   </main>
-  <footer><a class="brand" href="#inicio"><span class="brand-mark">CV</span><span>Equipo<span class="brand-dot">.</span></span></a><span>Proyecto académico · 2026</span></footer>
+  <footer><a class="brand" href="#inicio"><span>cv<span class="brand-dot">.gg</span></span></a><span>Proyecto académico · 2026</span></footer>
   <dialog id="login-dialog"><form id="login-form" method="dialog" class="login-card"><button class="dialog-close" type="button" id="login-close" aria-label="Cerrar">×</button><span class="eyebrow">ACCESO DE INTEGRANTES</span><h2>Inicia sesión</h2><p>Ingresa con la cuenta que te asignó el equipo.</p><label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><p id="login-error" class="error-text" role="alert"></p><button class="button button-primary full-width">Entrar al panel</button></form></dialog>
   <div id="toast" class="toast" role="status"></div>
 </body>
