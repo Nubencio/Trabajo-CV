@@ -50,10 +50,10 @@ async function loadProfiles() {
   }));
 }
 
-function sectionList(title, items, label, detail) {
+function sectionList(title, items, label, detail, emptyMessage = 'Sin información registrada.') {
   const content = items?.length
     ? `<ul>${items.map((item) => `<li><strong>${esc(label(item))}</strong>${detail(item) ? ` — ${esc(detail(item))}` : ''}</li>`).join('')}</ul>`
-    : '<p class="muted">Información pendiente de agregar.</p>';
+    : `<p class="muted">${esc(emptyMessage)}</p>`;
   return `<article class="detail-block"><h3>${esc(title)}</h3>${content}</article>`;
 }
 
@@ -70,8 +70,8 @@ async function showProfile(id) {
         ${sectionList('Formación académica', profile.education ? [profile.education] : [], (value) => value, () => '')}
         ${sectionList('Cursos aprobados', profile.courses, (item) => item.title, (item) => [item.institution, item.completed_at].filter(Boolean).join(' · '))}
         ${sectionList('Habilidades técnicas', profile.skills, (item) => item.name, (item) => item.level)}
-        ${sectionList('Experiencia laboral', profile.experiences, (item) => item.position, (item) => [item.company, item.starts_on, item.ends_on].filter(Boolean).join(' · '))}
-        ${sectionList('Proyectos', profile.projects, (item) => item.title, (item) => item.technologies || item.description)}
+        ${sectionList('Experiencia laboral', profile.experiences, (item) => item.position, (item) => [item.company, item.starts_on, item.ends_on].filter(Boolean).join(' · '), 'Sin experiencia laboral registrada.')}
+        ${sectionList('Proyectos', profile.projects, (item) => item.title, (item) => item.technologies || item.description, 'Sin proyectos registrados.')}
       </div>
       ${currentUser?.profile?.id === profile.id ? '<div class="form-actions" style="margin-top:22px"><button id="open-admin" class="button button-primary">Editar mi currículum</button></div>' : ''}`;
     $('#open-admin')?.addEventListener('click', openAdmin);
