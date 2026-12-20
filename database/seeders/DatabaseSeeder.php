@@ -28,6 +28,15 @@ class DatabaseSeeder extends Seeder
                 ],
                 'skills' => [
                     ['name' => 'Inglés', 'level' => 'Comprende textos y puede mantener una conversación; ampliando vocabulario.'],
+                    ['name' => 'Python', 'level' => 'Intermedio'],
+                    ['name' => 'C', 'level' => 'Intermedio'],
+                    ['name' => 'C++', 'level' => 'Intermedio'],
+                    ['name' => 'HTML', 'level' => 'Intermedio'],
+                    ['name' => 'CSS', 'level' => 'Intermedio'],
+                    ['name' => 'JavaScript', 'level' => 'Intermedio'],
+                    ['name' => 'MySQL', 'level' => 'Intermedio'],
+                    ['name' => 'PHP', 'level' => 'Intermedio'],
+                    ['name' => 'Java', 'level' => 'Intermedio'],
                 ],
             ],
             [
@@ -69,9 +78,12 @@ class DatabaseSeeder extends Seeder
                 }
             }
 
-            if ($member['skills'] !== [] && ! $profile->skills()->exists()) {
+            if ($member['skills'] !== []) {
                 foreach ($member['skills'] as $skill) {
-                    $profile->skills()->create($skill);
+                    $profile->skills()->firstOrCreate(
+                        ['name' => $skill['name']],
+                        ['level' => $skill['level']],
+                    );
                 }
             }
         }
