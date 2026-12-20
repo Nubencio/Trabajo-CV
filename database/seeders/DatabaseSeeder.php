@@ -51,8 +51,8 @@ class DatabaseSeeder extends Seeder
 
         foreach ($members as $member) {
             $password = config('demo.member_passwords.'.$member['key']);
-            if (! is_string($password) || mb_strlen($password) < 12) {
-                throw new \RuntimeException('Set the local demo password for '.$member['key'].' in .env (minimum 12 characters).');
+            if (! is_string($password) || mb_strlen($password) < 5) {
+                throw new \RuntimeException('Set the local demo password for '.$member['key'].' in .env (minimum 5 characters).');
             }
 
             $user = User::updateOrCreate(

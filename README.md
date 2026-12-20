@@ -28,7 +28,7 @@ Se utiliza MariaDB. Las tablas principales son usuarios, perfiles, cursos, habil
 
 ## 5. Construcción y ejecución con Docker
 
-Requisito: Docker Desktop con Docker Compose instalado y en ejecución. No se necesita instalar PHP ni Composer localmente. Antes del primer inicio, crear el archivo local `.env` desde `.env.example` y definir contraseñas de demostración distintas, de al menos 12 caracteres, en `DEMO_SEBASTIAN_PASSWORD` y `DEMO_DIEGO_PASSWORD`. El archivo `.env` está excluido de Git.
+Requisito: Docker Desktop con Docker Compose instalado y en ejecución. No se necesita instalar PHP ni Composer localmente. Antes del primer inicio, crear el archivo local `.env` desde `.env.example` y definir contraseñas de demostración en `DEMO_SEBASTIAN_PASSWORD` y `DEMO_DIEGO_PASSWORD` (al menos 5 caracteres). El archivo `.env` está excluido de Git; no se deben subir contraseñas reales al repositorio.
 
 En PowerShell, ejecutar:
 
