@@ -54,7 +54,7 @@ Docker instala las dependencias, genera las claves de aplicación y JWT, ejecuta
 | Sebastian Adriazola | `sebastian@example.test` | Definida localmente en `DEMO_SEBASTIAN_PASSWORD`. |
 | Diego Garcia | `diego@example.test` | Definida localmente en `DEMO_DIEGO_PASSWORD`. |
 
-Son cuentas locales de demostración. Sus contraseñas no se incluyen en el repositorio. El equipo confirmado está formado por dos integrantes. La pauta solicita tres cuentas y perfiles; se consultará al docente cómo adaptar ese requisito.
+Son cuentas locales de demostración. Sus contraseñas no se incluyen en el repositorio. El equipo está formado por Sebastián y Diego; el docente confirmó que dos integrantes cumplen la pauta para este equipo.
 
 ## 7. Endpoints principales de la API REST
 
