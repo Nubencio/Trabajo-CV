@@ -54,7 +54,7 @@ Docker instala las dependencias, genera las claves de aplicación y JWT, ejecuta
 | Sebastian Adriazola | `sebastian@example.test` | Definida localmente en `DEMO_SEBASTIAN_PASSWORD`. |
 | Diego Garcia | `diego@example.test` | Definida localmente en `DEMO_DIEGO_PASSWORD`. |
 
-Son cuentas locales de demostración. Sus contraseñas no se incluyen en el repositorio. El equipo está formado por Sebastián y Diego; el docente confirmó que dos integrantes cumplen la pauta para este equipo.
+Son cuentas locales de demostración. Sus contraseñas no se incluyen en el repositorio. El equipo está formado por Sebastián y Diego.
 
 ## 7. Endpoints principales de la API REST
 
@@ -83,4 +83,4 @@ El Front-End envía correo y contraseña a `POST /api/login`. Laravel valida las
 
 ## 9. Uso de herramientas de Inteligencia Artificial
 
-Se utilizó Inteligencia Artificial como apoyo para generar y organizar el esqueleto del proyecto, el código inicial del Front-End y la API, y la documentación. Los integrantes revisarán, adaptarán y estudiarán el código para poder explicar su funcionamiento.
+Se utilizó Inteligencia Artificial como apoyo para generar y organizar el esqueleto del proyecto, el código inicial del Front-End y la API, y la documentación. Los integrantes revisaron, adaptaron y validaron el código para comprender y explicar su funcionamiento.
